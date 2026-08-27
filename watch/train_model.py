@@ -1,24 +1,3 @@
-"""
-train_model.py — the ONLY place a model is trained in this project.
-
-Training pipeline:
-    MySQL (movies + genres)
-        -> load & validate
-        -> clean (drop empty title/description rows, dedupe)
-        -> build a combined text feature (genre + director + cast + title + description)
-        -> TF-IDF vectorise
-        -> cosine similarity matrix (content-based "more like this")
-        -> basic evaluation (sparsity, mean/median nearest-neighbour similarity)
-        -> save artifacts to /model
-        -> record a row in model_metadata (audit trail of every training run)
-
-This script does NOT run automatically on every web request. Run it by hand:
-
-    python train_model.py
-
-or trigger it from Admin > Recommendation Model > Retrain (which runs this
-exact script as a subprocess).
-"""
 import argparse
 import json
 import os
