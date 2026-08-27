@@ -14,7 +14,6 @@ can grow over time, keeping content in the CSV (with one small, versioned
 loader script) scales much better than a multi-megabyte SQL file that
 duplicates the same data and gets out of sync every time the CSV changes.
 
----
 
 ## 1. Technology stack
 
