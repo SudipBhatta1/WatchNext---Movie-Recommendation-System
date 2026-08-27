@@ -1,7 +1,3 @@
-"""
-Entrypoint. Run with:  python app.py
-(or `flask --app app run` for the Flask dev server CLI)
-"""
 from app import create_app
 
 app = create_app()
