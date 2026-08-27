@@ -1,35 +1,3 @@
-"""
-model_evaluation.py
-
-Adds the train/test split + ML evaluation + chart generation that the
-original (single-file, JSON-based) WatchNext project had in
-model/train.py, ported onto this project's MySQL data.
-
-Two things are evaluated, purely for reporting -- NEITHER of these models
-is what actually powers recommendations in the app:
-
-  1. TF-IDF + Cosine Similarity, evaluated on an 80/20 holdout split.
-     "Accuracy" here means: for a sample of movies, do the top-6 most
-     similar movies (by cosine similarity) actually share a genre with
-     the source movie? Compared against a random-guess baseline.
-
-  2. A Logistic Regression genre classifier (predicts a movie's primary
-     genre from its title+description text), with a proper 70/10/20
-     train/validation/test split, a training-size curve, a confusion
-     matrix, per-genre precision/recall/F1, and 5-fold cross-validation.
-     This is a genuinely supervised, testable model -- unlike the
-     unsupervised cosine-similarity recommender -- so it's the piece
-     that produces classic ML charts (accuracy curve, confusion matrix,
-     etc).
-
-The actual production recommender (app/recommender.py) is trained
-separately on the FULL catalog in train_model.py, unaffected by any of
-this -- evaluation here never changes what gets served to users.
-
-If evaluation fails for any reason (e.g. catalog too small, too few
-movies per genre), it's caught and skipped with a logged reason -- it
-must never block the production model from training and saving.
-"""
 import os
 from collections import Counter
 
