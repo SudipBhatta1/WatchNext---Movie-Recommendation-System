@@ -1,11 +1,3 @@
-# Version ranges (not exact pins) so pip can pick a build that actually has a
-# prebuilt wheel for whatever Python version you're running. Upper bounds are
-# set just below the next major version to avoid an untested breaking change
-# (e.g. numpy 2.x) getting pulled in silently.
-#
-# If a future error mentions "no matching distribution" or a wheel build
-# failure, the fix is almost always: raise the relevant upper bound below by
-# one minor/major version and re-run `pip install -r requirements.txt`.
 Flask>=3.0.3,<4.0
 PyMySQL>=1.1.1,<2.0
 cryptography>=43.0.1,<44.0
