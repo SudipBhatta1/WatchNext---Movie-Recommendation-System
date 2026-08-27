@@ -1,21 +1,3 @@
-"""
-scripts/migrate_data.py
-
-Loads the raw movies.csv dataset into the MySQL `watch` database (movies +
-genres + movie_genres tables). Also (re)sets the seed Admin/Moderator/User
-account passwords, in case you ever need to reset them back to the
-defaults in .env.
-
-Run this AFTER importing watch.sql and BEFORE python train_model.py.
-watch.sql only contains the schema, roles, and the 3 seed accounts on
-purpose -- it does not bake in the movie catalog itself, since that would
-mean every catalog change duplicates data between the CSV and a growing
-SQL file. This script is the single source that keeps MySQL in sync with
-data/movies.csv; edit the CSV and re-run this script to update the catalog.
-
-Usage:
-    python scripts/migrate_data.py
-"""
 import os
 import sys
 import csv
